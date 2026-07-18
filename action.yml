@@ -1,0 +1,21 @@
+name: 'Blast Radius Guardian'
+description: 'Analisa o impacto de PRs no banco de dados e APIs.'
+author: 'Blast Radius Guardian'
+inputs:
+  github-token:
+    description: 'Token de autenticação do GitHub (normalmente secrets.GITHUB_TOKEN)'
+    required: true
+  config-path:
+    description: 'Caminho para o arquivo de configuração (.blast-radius.yml)'
+    required: false
+    default: '.blast-radius.yml'
+  llm-provider:
+    description: 'Provedor de LLM a ser utilizado (ex: openai, anthropic)'
+    required: true
+  llm-api-key:
+    description: 'Chave de API do provedor LLM selecionado'
+    required: true
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
